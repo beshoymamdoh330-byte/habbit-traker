@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متعقب العادات - 30 يوم</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #4CAF50;
+      --primary-dark: #2E7D32;
+      --accent: #FFC107;
+      --bg: #F5F7FA;
+      --bg-light: #FFFFFF;
+      --text: #1A1A1A;
+      --text-light: #666;
+      --border: #E0E0E0;
+      --success: #4CAF50;
+      --warning: #FF9800;
+      --error: #F44336;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+      background: linear-gradient(135deg, var(--bg) 0%, #F0F3F7 100%);
+      color: var(--text);
+    }
+
+    body {
+      direction: rtl;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+      flex: 1;
+    }
+
+    /* Progress Section */
+    .progress-section {
+      background: var(--bg-light);
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+      animation: slideDown 0.5s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .progress-info .percentage {
+      background: var(--primary);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 1.1rem;
+    }
+
+    .progress {
+      width: 100%;
+      height: 24px;
+      background: #E8E8E8;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+      width: 0%;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Controls Section */
+    .controls-section {
+      background: var(--bg-light);
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .controls-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .controls-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .control-item label {
+      font-weight: 500;
+      color: var(--text);
+      font-size: 0.9rem;
+      flex: 1;
+      min-width: 100%;
+    }
+
+    .control-item input[type="date"],
+    .control-item input[type="time"],
+    .control-item input[type="file"] {
+      padding: 0.6rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: #F9F9F9;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+
+    .control-item input[type="date"]:focus,
+    .control-item input[type="time"]:focus,
+    .control-item input[type="file"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+      background: white;
+    }
+
+    .control-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    /* Buttons */
+    button {
+      padding: 0.7rem 1.2rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: var(--primary);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button.secondary {
+      background: #E0E0E0;
+      color: var(--text);
+    }
+
+    button.secondary:hover {
+      background: #D0D0D0;
+    }
+
+    button.danger {
+      background: var(--error);
+    }
+
+    button.danger:hover {
+      background: #D32F2F;
+    }
+
+    /* Tracker Section */
+    .tracker-wrapper {
+      background: var(--bg-light);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+
+    .tracker {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    th {
+      background: linear-gradient(135deg, #F5F7FA 0%, #ECECF1 100%);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    th.habit-header {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      text-align: right;
+      min-width: 180px;
+      font-weight: 600;
+    }
+
+    td.habit-cell {
+      position: sticky;
+      left: 0;
+      z-index: 9;
+      background: #F9F9F9;
+      text-align: right;
+      min-width: 180px;
+      font-weight: 500;
+      border-right: 3px solid var(--primary);
+    }
+
+    tbody tr:hover td,
+    tbody tr:hover th.habit-cell {
+      background: #F0F8FF;
+    }
+
+    .day-cell {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      min-width: 40px;
+    }
+
+    .day-cell input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: var(--primary);
+      transition: transform 0.2s ease;
+    }
+
+    .day-cell input[type="checkbox"]:hover {
+      transform: scale(1.15);
+    }
+
+    .day-cell input[type="checkbox"]:checked {
+      animation: checkAnim 0.3s ease;
+    }
+
+    @keyframes checkAnim {
+      0% {
+        transform: scale(0.8) rotate(-10deg);
+      }
+      50% {
+        transform: scale(1.2) rotate(5deg);
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    .habit-percent {
+      font-size: 0.75rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 0.3rem;
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-light);
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--text-light);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    footer strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.7rem;
+      }
+
+      .controls-group {
+        grid-template-columns: 1fr;
+      }
+
+      th.habit-header,
+      td.habit-cell {
+        min-width: 120px;
+        padding: 0.5rem;
+      }
+
+      table {
+        font-size: 0.75rem;
+      }
+
+      th, td {
+        padding: 0.5rem;
+      }
+
+      .day-cell {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+      }
+
+      .day-cell input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 1.4rem;
+      }
+
+      .container {
+        padding: 1rem;
+      }
+
+      .progress-section,
+      .controls-section,
+      .tracker-wrapper {
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .day-cell {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+      }
+
+      .day-cell input[type="checkbox"] {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
+    /* Success Message */
+    .success-message {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--success);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+      animation: slideIn 0.3s ease-out;
+      z-index: 1000;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOut {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+    }
+
+    .success-message.hide {
+      animation: slideOut 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎯 متعقب العادات - 30 يوم</h1>
+    <p>اتبع عاداتك اليومية وحقق أهدافك</p>
+  </header>
+
+  <div class="container">
+    <!-- Progress Section -->
+    <section class="progress-section">
+      <div class="progress-info">
+        <span>نسبة الإنجاز الإجمالية</span>
+        <span class="percentage" id="percent">0%</span>
+      </div>
+      <div class="progress">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+    </section>
+
+    <!-- Controls Section -->
+    <section class="controls-section">
+      <!-- Row 1: Date Control -->
+      <div class="controls-group">
+        <div class="control-item">
+          <label for="start-date">📅 بداية التتبع:</label>
+          <input type="date" id="start-date">
+          <button id="apply-start">تطبيق</button>
+        </div>
+      </div>
+
+      <!-- Row 2: Notifications -->
+      <div class="controls-group">
+        <div class="control-item">
+          <label for="notify-enable">
+            <input type="checkbox" id="notify-enable">
+            🔔 تمكين الإشعارات (عند فتح الصفحة)
+          </label>
+          <input type="time" id="notify-time" value="08:00">
+          <button id="notify-test" class="secondary">اختبار</button>
+        </div>
+      </div>
+
+      <!-- Row 3: Action Buttons -->
+      <div class="controls-group">
+        <div class="control-item">
+          <button id="clear-day" class="secondary">🗑️ مسح اليوم</button>
+          <button id="reset" class="danger">⚠️ إعادة تعيين الكل</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tracker Section -->
+    <section class="tracker-wrapper">
+      <div id="tracker" class="tracker"></div>
+    </section>
+  </div>
+
+  <footer>
+    <strong>💾 يتم الحفظ تلقائياً في متصفحك</strong> | 
+    الإشعارات تظهر فقط عند فتح الصفحة | 
+    <strong>استخدم الهاتف والحاسوب بنفس المتصفح للمزامنة</strong>
+  </footer>
+
+  <script>
+    // Constants
+    const HABITS = [
+      'شغل كورسات',
+      'صلاة الصبح',
+      'صلاة بالليل',
+      'استيقاظ الساعة 6',
+      'نوم الساعة 11',
+      'ممنوع سوشيال ميديا',
+      'قداس يوم الجمعة',
+      'قراءة اصحاحين من الإنجيل',
+      'قراءة 5 صفحات',
+      'تمرين و تأمل 20 دقيقة',
+      'منع عادة سيئة',
+      'تعلم شيء جديد'
+    ];
+    
+    const DAYS = 30;
+    const STORAGE_KEY = 'habitTracker_v2_complete';
+    
+    let startDate = null;
+    let notificationTimer = null;
+
+    // DOM Ready
+    document.addEventListener('DOMContentLoaded', () => {
+      initializeApp();
+    });
+
+    function initializeApp() {
+      buildTracker();
+      loadData();
+      updateProgress();
+      setupEventListeners();
+    }
+
+    function setupEventListeners() {
+      document.getElementById('reset').addEventListener('click', resetAll);
+      document.getElementById('clear-day').addEventListener('click', clearTodayColumn);
+      document.getElementById('apply-start').addEventListener('click', applyStartDate);
+      document.getElementById('notify-test').addEventListener('click', testNotification);
+      document.getElementById('notify-enable').addEventListener('change', () => {
+        saveData();
+        if (document.getElementById('notify-enable').checked) {
+          scheduleNextNotification();
+        } else {
+          cancelNotifications();
+        }
+      });
+      document.getElementById('notify-time').addEventListener('change', () => {
+        saveData();
+        if (document.getElementById('notify-enable').checked) {
+          scheduleNextNotification();
+        }
+      });
+    }
+
+    function buildTracker() {
+      const container = document.getElementById('tracker');
+      container.innerHTML = '';
+      const table = document.createElement('table');
+
+      // Header
+      const thead = document.createElement('thead');
+      const headRow = document.createElement('tr');
+      const thHabit = document.createElement('th');
+      thHabit.className = 'habit-header';
+      thHabit.textContent = 'العادات \\ الأيام';
+      headRow.appendChild(thHabit);
+
+      for (let d = 1; d <= DAYS; d++) {
+        const th = document.createElement('th');
+        th.dataset.day = d;
+        th.textContent = d;
+        headRow.appendChild(th);
+      }
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+
+      // Body
+      const tbody = document.createElement('tbody');
+      HABITS.forEach((habit, i) => {
+        const tr = document.createElement('tr');
+        const th = document.createElement('th');
+        th.className = 'habit-cell';
+        th.innerHTML = `<div>${habit}<span class="habit-percent" id="p-${i}"></span></div>`;
+        tr.appendChild(th);
+
+        for (let d = 1; d <= DAYS; d++) {
+          const td = document.createElement('td');
+          td.className = 'day-cell';
+          const inp = document.createElement('input');
+          inp.type = 'checkbox';
+          inp.dataset.habit = i;
+          inp.dataset.day = d;
+          inp.id = `c-${i}-${d}`;
+          inp.addEventListener('change', () => {
+            saveData();
+            updateProgress();
+            updateHabitPercent(i);
+          });
+          td.appendChild(inp);
+          tr.appendChild(td);
+        }
+
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      container.appendChild(table);
+      updateHeaderDates();
+    }
+
+    function updateHeaderDates() {
+      const theadRow = document.querySelector('#tracker table thead tr');
+      if (!theadRow) return;
+      for (let i = 1; i < theadRow.children.length; i++) {
+        const th = theadRow.children[i];
+        const d = Number(th.dataset.day || i);
+        if (startDate) {
+          const dt = new Date(startDate + 'T00:00:00');
+          dt.setDate(dt.getDate() + (d - 1));
+          th.textContent = dt.toLocaleDateString('ar-EG', {
+            day: '2-digit',
+            month: '2-digit'
+          });
+          th.title = dt.toISOString().slice(0, 10);
+        } else {
+          th.textContent = d;
+          th.title = '';
+        }
+      }
+    }
+
+    function saveData() {
+      const data = HABITS.map(() => Array(DAYS).fill(false));
+      HABITS.forEach((_, i) => {
+        for (let d = 1; d <= DAYS; d++) {
+          const el = document.getElementById(`c-${i}-${d}`);
+          if (el && el.checked) data[i][d - 1] = true;
+        }
+      });
+      const settings = {
+        startDate,
+        notificationsEnabled: !!document.getElementById('notify-enable').checked,
+        notificationTime: document.getElementById('notify-time').value
+      };
+      const payload = { data, settings };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    }
+
+    function loadData() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const payload = JSON.parse(raw);
+        const data = payload.data || payload;
+        if (payload.settings) {
+          if (payload.settings.startDate) {
+            startDate = payload.settings.startDate;
+            document.getElementById('start-date').value = startDate;
+          }
+          document.getElementById('notify-enable').checked = !!payload.settings.notificationsEnabled;
+          if (payload.settings.notificationTime) {
+            document.getElementById('notify-time').value = payload.settings.notificationTime;
+          }
+        }
+        data.forEach((row, i) => {
+          row.forEach((val, j) => {
+            const el = document.getElementById(`c-${i}-${j + 1}`);
+            if (el) el.checked = !!val;
+          });
+          updateHabitPercent(i);
+        });
+        updateHeaderDates();
+        if (document.getElementById('notify-enable').checked) {
+          scheduleNextNotification();
+        }
+      } catch (e) {
+        console.warn('فشل تحميل البيانات', e);
+      }
+    }
+
+    function updateProgress() {
+      let total = 0, checked = 0;
+      HABITS.forEach((_, i) => {
+        for (let d = 1; d <= DAYS; d++) {
+          total++;
+          const el = document.getElementById(`c-${i}-${d}`);
+          if (el && el.checked) checked++;
+        }
+      });
+      const pct = total === 0 ? 0 : Math.round((checked / total) * 100);
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('percent').textContent = pct + '%';
+    }
+
+    function updateHabitPercent(i) {
+      const th = document.getElementById(`p-${i}`);
+      if (!th) return;
+      let total = DAYS, checked = 0;
+      for (let d = 1; d <= DAYS; d++) {
+        const el = document.getElementById(`c-${i}-${d}`);
+        if (el && el.checked) checked++;
+      }
+      const pct = Math.round((checked / total) * 100);
+      th.textContent = `${pct}%`;
+    }
+
+    function resetAll() {
+      if (!confirm('⚠️ هل تريد إعادة تعيين كل البيانات؟ هذا الإجراء لا يمكن التراجع عنه.')) {
+        return;
+      }
+      localStorage.removeItem(STORAGE_KEY);
+      HABITS.forEach((_, i) => {
+        for (let d = 1; d <= DAYS; d++) {
+          const el = document.getElementById(`c-${i}-${d}`);
+          if (el) el.checked = false;
+        }
+        updateHabitPercent(i);
+      });
+      updateProgress();
+      showSuccessMessage('تم مسح جميع البيانات');
+    }
+
+    function clearTodayColumn() {
+      let today = new Date().getDate();
+      if (today > DAYS) today = DAYS;
+      if (!confirm(`هل تريد مسح عمود اليوم (${today})؟`)) return;
+      HABITS.forEach((_, i) => {
+        const el = document.getElementById(`c-${i}-${today}`);
+        if (el) el.checked = false;
+        updateHabitPercent(i);
+      });
+      saveData();
+      updateProgress();
+      showSuccessMessage('تم مسح اليوم الحالي');
+    }
+
+    function applyStartDate() {
+      const val = document.getElementById('start-date').value;
+      startDate = val || null;
+      saveData();
+      updateHeaderDates();
+      showSuccessMessage(val ? `تم تعيين التاريخ: ${val}` : 'تم إزالة التاريخ');
+    }
+
+    // Notifications
+    function requestNotificationPermission() {
+      if (!('Notification' in window)) return Promise.resolve(false);
+      if (Notification.permission === 'granted') return Promise.resolve(true);
+      if (Notification.permission !== 'denied') {
+        return Notification.requestPermission().then(p => p === 'granted');
+      }
+      return Promise.resolve(false);
+    }
+
+    function scheduleNextNotification() {
+      cancelNotifications();
+      requestNotificationPermission().then(granted => {
+        if (!granted) return;
+        const time = document.getElementById('notify-time').value || '08:00';
+        const [hh, mm] = time.split(':').map(Number);
+        const now = new Date();
+        const next = new Date();
+        next.setHours(hh, mm, 0, 0);
+        if (next <= now) next.setDate(next.getDate() + 1);
+        const ms = next - now;
+        notificationTimer = setTimeout(() => {
+          showNotification();
+          notificationTimer = setInterval(showNotification, 24 * 60 * 60 * 1000);
+        }, ms);
+      });
+    }
+
+    function cancelNotifications() {
+      if (notificationTimer) {
+        clearTimeout(notificationTimer);
+        clearInterval(notificationTimer);
+        notificationTimer = null;
+      }
+    }
+
+    function showNotification() {
+      if (!('Notification' in window)) return;
+      try {
+        new Notification('🎯 تذكير متعقب العادات', {
+          body: 'تذكّر أن تحدّث تقدمك في تتبع عاداتك اليوم! 💪',
+          icon: '🎯'
+        });
+      } catch (e) {
+        console.warn('فشلت الإشعارات', e);
+      }
+    }
+
+    function testNotification() {
+      requestNotificationPermission().then(granted => {
+        if (granted) {
+          showNotification();
+          showSuccessMessage('تم إرسال تنبيه اختبار ✅');
+        } else {
+          alert('❌ لم يتم السماح بالإشعارات');
+        }
+      });
+    }
+
+    function showSuccessMessage(message) {
+      const msg = document.createElement('div');
+      msg.className = 'success-message';
+      msg.textContent = message;
+      document.body.appendChild(msg);
+      setTimeout(() => {
+        msg.classList.add('hide');
+        setTimeout(() => msg.remove(), 300);
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
